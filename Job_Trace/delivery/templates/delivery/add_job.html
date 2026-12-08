@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Post a New Job - Job Tracer</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <br><br>
+    <center>
+        <h2>Post a New Job</h2>
+        <p>Fill in the details below to create and publish a new job opening.</p>
+        <hr width="65%">
+        <br>
+
+        <form method="POST" action="{% url 'add_job' %}">
+            {% csrf_token %}
+
+            <table border="1" cellpadding="8" cellspacing="0">
+                <!-- Row 1: Job Title & Company Name -->
+                <tr>
+                    <td><b>Job Title:</b></td>
+                    <td><input type="text" name="job_title" size="25" required></td>
+                    <td><b>Company Name:</b></td>
+                    <td><input type="text" name="company_name" size="25" required></td>
+                </tr>
+
+                <!-- Row 2: Job Role & Location -->
+                <tr>
+                    <td><b>Job Role:</b></td>
+                    <td>
+                        <select name="job_role" required>
+                            <option value="">Select Role</option>
+                            <option value="Software Developer">Software Developer</option>
+                            <option value="Frontend Developer">Frontend Developer</option>
+                            <option value="Backend Developer">Backend Developer</option>
+                            <option value="Full Stack Developer">Full Stack Developer</option>
+                            <option value="Data Analyst">Data Analyst</option>
+                            <option value="QA / Software Tester">QA / Software Tester</option>
+                            <option value="DevOps Engineer">DevOps Engineer</option>
+                        </select>
+                    </td>
+                    <td><b>Location:</b></td>
+                    <td><input type="text" name="job_location" size="25" required></td>
+                </tr>
+
+                <!-- Row 3: Employment Type & No of Openings -->
+                <tr>
+                    <td><b>Employment Type:</b></td>
+                    <td>
+                        <select name="employment_type" required>
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Part-Time">Part-Time</option>
+                            <option value="Internship">Internship</option>
+                        </select>
+                    </td>
+                    <td><b>No. of Openings:</b></td>
+                    <td><input type="number" name="number_of_openings" min="1" value="1" size="25" required></td>
+                </tr>
+
+                <!-- Row 4: Salary Package & Experience Required -->
+                <tr>
+                    <td><b>Salary Package:</b></td>
+                    <td><input type="text" name="salary_package" placeholder="e.g. 5-7 LPA" size="25" required></td>
+                    <td><b>Experience:</b></td>
+                    <td><input type="text" name="experience_required" placeholder="e.g. 0-1 years" size="25" required>
+                    </td>
+                </tr>
+
+                <!-- Row 5: Application Deadline & Job Status -->
+                <tr>
+                    <td><b>Application Deadline:</b></td>
+                    <td><input type="date" name="application_deadline"></td>
+                    <td><b>Job Status:</b></td>
+                    <td>
+                        <select name="job_status" required>
+                            <option value="Active">Active</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <!-- Row 6: Required Skills & Apply Link -->
+                <tr>
+                    <td><b>Required Skills:</b></td>
+                    <td><input type="text" name="required_skills" placeholder="e.g. Python, SQL" size="25" required>
+                    </td>
+                    <td><b>Apply Link:</b></td>
+                    <td><input type="url" name="apply_link" placeholder="e.g. https://..." size="25"></td>
+                </tr>
+
+                <!-- Row 7: Company Logo -->
+                <tr>
+                    <td><b>Company Logo:</b></td>
+                    <td colspan="3"><input type="url" name="company_logo"
+                            placeholder="Paste company logo link (e.g. https://...)" size="62"></td>
+                </tr>
+
+                <!-- Row 8: Job Description -->
+                <tr>
+                    <td valign="top"><b>Job Description:</b></td>
+                    <td colspan="3">
+                        <textarea name="job_description" rows="4" cols="60"
+                            placeholder="Enter key responsibilities, qualifications, and skills..." required></textarea>
+                    </td>
+                </tr>
+
+                <!-- Buttons -->
+                <tr>
+                    <td colspan="4" align="center">
+                        <input type="submit" value="Post Job">
+                        <input type="reset" value="Cancel">
+                    </td>
+                </tr>
+            </table>
+
+        </form>
+
+        <br>
+        <p><a href="{% url 'admin_home' %}">Back to Admin Home</a></p>
+    </center>
+
+</body>
+
+</html>

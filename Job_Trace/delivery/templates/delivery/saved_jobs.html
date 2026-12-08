@@ -1,0 +1,97 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Saved Jobs (Bookmarks) - Job Tracer</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <!-- Top Navigation Bar -->
+    <table width="100%">
+        <tr>
+            <td>
+                <h2>Saved Jobs (Bookmarks)</h2>
+                <p>Candidate: {{ username }}</p>
+            </td>
+            <td align="right">
+                <a href="{% url 'jobseeker_home' username %}"><button type="button">BACK TO JOB
+                        LISTINGS</button></a>
+                <a href="#"><button type="button">MY APPLICATIONS</button></a>
+                <a href="{% url 'signout' %}"><button type="button">LOG OUT</button></a>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- Bookmarked Jobs Section -->
+    <h3>Bookmarked Job Notifications ({{ jobs|length }})</h3>
+
+    <table width="100%">
+        <thead>
+            <tr>
+                <th>Job Title &amp; Company</th>
+                <th>Logo</th>
+                <th>Role &amp; Location</th>
+                <th>Employment Type</th>
+                <th>Salary Package</th>
+                <th>Status</th>
+                <th>Operations</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs %}
+            <tr>
+                <td>
+                    <b>{{ job.job_title }}</b><br>
+                    {{ job.company_name }}
+                </td>
+                <td align="center">
+                    {% if job.company_logo %}
+                    <img src="{{ job.company_logo }}" alt="{{ job.company_name }}" width="80" height="60">
+                    {% else %}
+                    No Logo
+                    {% endif %}
+                </td>
+                <td>
+                    <b>{{ job.job_role }}</b><br>
+                    {{ job.job_location }}
+                </td>
+                <td align="center">
+                    {{ job.employment_type }}
+                </td>
+                <td>
+                    <b>{{ job.salary_package }}</b>
+                </td>
+                <td align="center">
+                    {{ job.job_status }}
+                </td>
+                <td align="center">
+                    <a href="{% url 'view_details' job.id %}?username={{ username }}"><button type="button">View
+                            Details</button></a><br>
+                    {% if job.apply_link %}
+                    <a href="{{ job.apply_link }}" target="_blank"><button type="button">Apply Now</button></a><br>
+                    {% else %}
+                    <a href="#"><button type="button">Apply Now</button></a><br>
+                    {% endif %}
+                    <a href="{% url 'remove_saved_job' job.id username %}"><button type="button">Remove</button></a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" align="center">You have not saved any jobs yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="#"><button type="button">Review &amp; Apply to All Saved Jobs ({{ jobs|length }})</button></a>
+
+</body>
+
+</html>

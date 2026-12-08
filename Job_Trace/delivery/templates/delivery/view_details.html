@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Job Details - Job Tracer</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <!-- Top Navigation Bar -->
+    <table width="100%">
+        <tr>
+            <td>
+                <h3>Job Details</h3>
+                <p>Logged in as: {{ username }}</p>
+            </td>
+            <td align="right">
+                <a href="{% url 'jobseeker_home' username %}"><button type="button">BACK TO JOBS</button></a>
+                <a href="#"><button type="button">SAVED JOBS</button></a>
+                <a href="#"><button type="button">MY APPLICATIONS</button></a>
+                <a href="{% url 'signout' %}"><button type="button">LOG OUT</button></a>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- Main Job Details Card -->
+    <table width="750">
+        <!-- Header: Logo + Job Title + Company + Status/Type -->
+        <tr>
+            <td width="130" align="center">
+                {% if job.company_logo %}
+                <img src="{{ job.company_logo }}" alt="{{ job.company_name }}" width="110" height="85">
+                {% else %}
+                No Logo
+                {% endif %}
+            </td>
+            <td>
+                <h1>{{ job.job_title }}</h1>
+                <p><b>{{ job.company_name }}</b></p>
+                <p><b>Status:</b> {{ job.job_status }} &nbsp;|&nbsp; <b>Type:</b> {{ job.employment_type }}</p>
+            </td>
+        </tr>
+
+        <!-- Job Information Rows -->
+        <tr>
+            <td width="30%"><b>Job Role:</b></td>
+            <td><b>{{ job.job_role }}</b></td>
+        </tr>
+        <tr>
+            <td><b>Company Name:</b></td>
+            <td>{{ job.company_name }}</td>
+        </tr>
+        <tr>
+            <td><b>Job Location:</b></td>
+            <td>{{ job.job_location }}</td>
+        </tr>
+        <tr>
+            <td><b>Employment Type:</b></td>
+            <td>{{ job.employment_type }}</td>
+        </tr>
+        <tr>
+            <td><b>Salary / Package:</b></td>
+            <td><b>{{ job.salary_package }}</b></td>
+        </tr>
+        <tr>
+            <td><b>Experience Required:</b></td>
+            <td>{{ job.experience_required }}</td>
+        </tr>
+        <tr>
+            <td><b>Required Skills:</b></td>
+            <td>{{ job.required_skills }}</td>
+        </tr>
+        <tr>
+            <td><b>Number of Openings:</b></td>
+            <td>{{ job.number_of_openings }} openings</td>
+        </tr>
+        <tr>
+            <td><b>Application Deadline:</b></td>
+            <td>{{ job.application_deadline|default:"Not specified" }}</td>
+        </tr>
+        <tr>
+            <td><b>Job Posted Date:</b></td>
+            <td>{{ job.posted_date|date:"F d, Y" }}</td>
+        </tr>
+        <tr>
+            <td><b>Official Apply Link:</b></td>
+            <td>
+                {% if job.apply_link %}
+                <a href="{{ job.apply_link }}" target="_blank">{{ job.apply_link }}</a>
+                {% else %}
+                Not provided
+                {% endif %}
+            </td>
+        </tr>
+
+        <!-- Full Job Description -->
+        <tr>
+            <td colspan="2">
+                <h3>Full Job Description</h3>
+                <p>{{ job.job_description }}</p>
+            </td>
+        </tr>
+
+        <!-- Job Seeker Action Buttons -->
+        <tr>
+            <td colspan="2" align="center">
+                <a href="#"><button type="button">Apply Now</button></a>
+                {% if is_saved %}
+                <a href="{% url 'saved_jobs' username %}"><button type="button">Saved &#10003;</button></a>
+                {% else %}
+                <a href="{% url 'save_job' job.id username %}"><button type="button">Save / Bookmark Job</button></a>
+                {% endif %}
+                {% if job.apply_link %}
+                <a href="{{ job.apply_link }}" target="_blank"><button type="button">Visit Company Portal
+                        &#8599;</button></a>
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+
+</body>
+
+</html>

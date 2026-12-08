@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Sign Up - Job Tracer</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <br><br>
+    <center>
+        <h2>Sign Up</h2>
+        <p>Create your Job Tracer account</p>
+        <hr width="50%">
+        <br>
+
+        <form action="{% url 'signup' %}" method="POST">
+            {% csrf_token %}
+
+            <table border="1" cellpadding="10" cellspacing="0">
+                <tr>
+                    <td>Name:</td>
+                    <td><input type="text" name="name" size="25" required></td>
+                </tr>
+                <tr>
+                    <td>Password:</td>
+                    <td><input type="password" name="password" size="25" required></td>
+                </tr>
+                <tr>
+                    <td>Email:</td>
+                    <td><input type="email" name="email" size="25" required></td>
+                </tr>
+                <tr>
+                    <td>Phone:</td>
+                    <td><input type="tel" name="phone" size="25" required></td>
+                </tr>
+                <tr>
+                    <td>Address:</td>
+                    <td><input type="text" name="address" size="25" required></td>
+                </tr>
+                <tr>
+                    <td colspan="2" align="center">
+                        <input type="submit" value="Sign Up">
+                        <input type="reset" value="Cancel">
+                    </td>
+                </tr>
+            </table>
+
+        </form>
+
+        <br>
+        <p>Already have an account? <a href="open_signin">Sign In</a></p>
+        <p><a href="/">Back to Home</a></p>
+    </center>
+
+</body>
+
+</html>

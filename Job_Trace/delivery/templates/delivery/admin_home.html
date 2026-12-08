@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - Job Tracer</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <br><br>
+    <center>
+        <p><b>Job Tracer / Administration</b></p>
+        <h1>Hiring Dashboard</h1>
+        <p>Welcome admin, Manage hiring drive, job notification, applications</p>
+        <hr width="60%">
+        <br>
+
+        <!-- Stats Overview Table -->
+        <table border="1" cellpadding="15" cellspacing="0" width="550">
+            <tr>
+                <td align="center" width="33%">
+                    <h2>70</h2>
+                    <p><b>Total jobs posted</b></p>
+                </td>
+                <td align="center" width="33%">
+                    <h2>65</h2>
+                    <p><b>Active job opening</b></p>
+                </td>
+                <td align="center" width="33%">
+                    <h2>200</h2>
+                    <p><b>Application received</b></p>
+                </td>
+            </tr>
+        </table>
+
+        <br><br>
+
+        <!-- Quick Actions Table -->
+        <h3>Quick Actions</h3>
+        <table border="1" cellpadding="10" cellspacing="0">
+            <tr>
+                <td align="center">
+                    <a href="{% url 'add_job' %}"><button type="button">+ Post a New Job</button></a>
+                </td>
+                <td align="center">
+                    <a href="{% url 'show_jobs' %}"><button type="button">Manage Posted Jobs</button></a>
+                </td>
+                <td align="center">
+                    <a href="#"><button type="button">View Candidate Applications</button></a>
+                </td>
+            </tr>
+        </table>
+
+        <br><br>
+        <hr width="60%">
+        <br>
+        <a href="{% url 'signout' %}"><button type="button">Logout</button></a>
+    </center>
+
+</body>
+
+</html>

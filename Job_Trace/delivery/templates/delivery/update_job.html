@@ -1,0 +1,178 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Update Job - Job Tracer</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <br><br>
+    <center>
+        <h2>Update Job Notification</h2>
+        <p>Edit the job details below and save your changes.</p>
+        <hr width="65%">
+        <br>
+
+        <form method="POST" action="{% url 'update_job' job.id %}">
+            {% csrf_token %}
+
+            <table border="1" cellpadding="8" cellspacing="0">
+                <!-- Row 1: Job Title & Company Name -->
+                <tr>
+                    <td><b>Job Title:</b></td>
+                    <td><input type="text" name="job_title" value="{{ job.job_title }}" size="25" required></td>
+                    <td><b>Company Name:</b></td>
+                    <td><input type="text" name="company_name" value="{{ job.company_name }}" size="25" required></td>
+                </tr>
+
+                <!-- Row 2: Job Role & Location -->
+                <tr>
+                    <td><b>Job Role:</b></td>
+                    <td>
+                        <select name="job_role" required>
+                            <option value="">Select Role</option>
+                            {% if job.job_role == "Software Developer" %}
+                            <option value="Software Developer" selected>Software Developer</option>
+                            {% else %}
+                            <option value="Software Developer">Software Developer</option>
+                            {% endif %}
+                            {% if job.job_role == "Frontend Developer" %}
+                            <option value="Frontend Developer" selected>Frontend Developer</option>
+                            {% else %}
+                            <option value="Frontend Developer">Frontend Developer</option>
+                            {% endif %}
+                            {% if job.job_role == "Backend Developer" %}
+                            <option value="Backend Developer" selected>Backend Developer</option>
+                            {% else %}
+                            <option value="Backend Developer">Backend Developer</option>
+                            {% endif %}
+                            {% if job.job_role == "Full Stack Developer" %}
+                            <option value="Full Stack Developer" selected>Full Stack Developer</option>
+                            {% else %}
+                            <option value="Full Stack Developer">Full Stack Developer</option>
+                            {% endif %}
+                            {% if job.job_role == "Data Analyst" %}
+                            <option value="Data Analyst" selected>Data Analyst</option>
+                            {% else %}
+                            <option value="Data Analyst">Data Analyst</option>
+                            {% endif %}
+                            {% if job.job_role == "QA / Software Tester" %}
+                            <option value="QA / Software Tester" selected>QA / Software Tester</option>
+                            {% else %}
+                            <option value="QA / Software Tester">QA / Software Tester</option>
+                            {% endif %}
+                            {% if job.job_role == "DevOps Engineer" %}
+                            <option value="DevOps Engineer" selected>DevOps Engineer</option>
+                            {% else %}
+                            <option value="DevOps Engineer">DevOps Engineer</option>
+                            {% endif %}
+                        </select>
+                    </td>
+                    <td><b>Location:</b></td>
+                    <td><input type="text" name="job_location" value="{{ job.job_location }}" size="25" required></td>
+                </tr>
+
+                <!-- Row 3: Employment Type & No of Openings -->
+                <tr>
+                    <td><b>Employment Type:</b></td>
+                    <td>
+                        <select name="employment_type" required>
+                            {% if job.employment_type == "Full-Time" %}
+                            <option value="Full-Time" selected>Full-Time</option>
+                            {% else %}
+                            <option value="Full-Time">Full-Time</option>
+                            {% endif %}
+                            {% if job.employment_type == "Part-Time" %}
+                            <option value="Part-Time" selected>Part-Time</option>
+                            {% else %}
+                            <option value="Part-Time">Part-Time</option>
+                            {% endif %}
+                            {% if job.employment_type == "Internship" %}
+                            <option value="Internship" selected>Internship</option>
+                            {% else %}
+                            <option value="Internship">Internship</option>
+                            {% endif %}
+                        </select>
+                    </td>
+                    <td><b>No. of Openings:</b></td>
+                    <td><input type="number" name="number_of_openings" min="1" value="{{ job.number_of_openings }}"
+                            size="25" required></td>
+                </tr>
+
+                <!-- Row 4: Salary Package & Experience Required -->
+                <tr>
+                    <td><b>Salary Package:</b></td>
+                    <td><input type="text" name="salary_package" value="{{ job.salary_package }}" size="25" required>
+                    </td>
+                    <td><b>Experience:</b></td>
+                    <td><input type="text" name="experience_required" value="{{ job.experience_required }}" size="25"
+                            required></td>
+                </tr>
+
+                <!-- Row 5: Application Deadline & Job Status -->
+                <tr>
+                    <td><b>Application Deadline:</b></td>
+                    <td><input type="date" name="application_deadline"
+                            value="{{ job.application_deadline|date:'Y-m-d' }}"></td>
+                    <td><b>Job Status:</b></td>
+                    <td>
+                        <select name="job_status" required>
+                            {% if job.job_status == "Active" %}
+                            <option value="Active" selected>Active</option>
+                            {% else %}
+                            <option value="Active">Active</option>
+                            {% endif %}
+                            {% if job.job_status == "Closed" %}
+                            <option value="Closed" selected>Closed</option>
+                            {% else %}
+                            <option value="Closed">Closed</option>
+                            {% endif %}
+                        </select>
+                    </td>
+                </tr>
+
+                <!-- Row 6: Required Skills & Apply Link -->
+                <tr>
+                    <td><b>Required Skills:</b></td>
+                    <td><input type="text" name="required_skills" value="{{ job.required_skills }}" size="25" required>
+                    </td>
+                    <td><b>Apply Link:</b></td>
+                    <td><input type="url" name="apply_link" value="{{ job.apply_link }}" size="25"></td>
+                </tr>
+
+                <!-- Row 7: Company Logo -->
+                <tr>
+                    <td><b>Company Logo:</b></td>
+                    <td colspan="3"><input type="url" name="company_logo" value="{{ job.company_logo }}" size="62"></td>
+                </tr>
+
+                <!-- Row 8: Job Description -->
+                <tr>
+                    <td valign="top"><b>Job Description:</b></td>
+                    <td colspan="3">
+                        <textarea name="job_description" rows="4" cols="60"
+                            required>{{ job.job_description }}</textarea>
+                    </td>
+                </tr>
+
+                <!-- Buttons -->
+                <tr>
+                    <td colspan="4" align="center">
+                        <input type="submit" value="Update Job">
+                        <a href="{% url 'show_jobs' %}"><button type="button">Cancel</button></a>
+                    </td>
+                </tr>
+            </table>
+
+        </form>
+
+        <br>
+        <p><a href="{% url 'show_jobs' %}">Back to Posted Jobs</a></p>
+    </center>
+
+</body>
+
+</html>
