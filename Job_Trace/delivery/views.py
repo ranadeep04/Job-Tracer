@@ -1,6 +1,6 @@
 from django.http import HttpResponse
 from django.shortcuts import render, redirect, get_object_or_404
-from .models import Customer, Job, JobNotification, SavedJob
+from .models import Customer, Job, JobNotification, SavedJob, AppliedJob
 
 # Create your views here.
 def index(request):
@@ -206,3 +206,21 @@ def remove_saved_job(request, job_id, username):
         return redirect('open_signin')
     SavedJob.objects.filter(customer=customer, job_id=job_id).delete()
     return redirect('saved_jobs', username=username)
+
+def apply_job(request, job_id, username):
+    customer = get_object_or_404(Customer, Name=username)
+    job = get_object_or_404(JobNotification, id=job_id)
+
+    # Check if the job has already been applied for by the customer
+    if AppliedJob.objects.filter(customer=customer, job=job).exists():
+        return HttpResponse("You have already applied for this job.")
+
+    # Create a new SavedJob entry to represent the application
+    AppliedJob.objects.create(customer=customer, job=job)
+
+    return redirect('jobseeker_home', username=username)
+def application_history(request, username):
+    customer = get_object_or_404(Customer, Name=username)
+    applications = customer.saved_jobs.all()
+    return render(request, 'delivery/applications.html',
+                  {'applications': applications, 'username': username})

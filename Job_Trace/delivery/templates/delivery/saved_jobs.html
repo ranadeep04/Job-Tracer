@@ -20,7 +20,7 @@
             <td align="right">
                 <a href="{% url 'jobseeker_home' username %}"><button type="button">BACK TO JOB
                         LISTINGS</button></a>
-                <a href="#"><button type="button">MY APPLICATIONS</button></a>
+                <a href="{% url 'application_history' username %}"><button type="button">MY APPLICATIONS</button></a>
                 <a href="{% url 'signout' %}"><button type="button">LOG OUT</button></a>
             </td>
         </tr>
@@ -73,11 +73,7 @@
                 <td align="center">
                     <a href="{% url 'view_details' job.id %}?username={{ username }}"><button type="button">View
                             Details</button></a><br>
-                    {% if job.apply_link %}
-                    <a href="{{ job.apply_link }}" target="_blank"><button type="button">Apply Now</button></a><br>
-                    {% else %}
-                    <a href="#"><button type="button">Apply Now</button></a><br>
-                    {% endif %}
+                    <a href="{% url 'apply_job' job.id username %}"><button type="button">Apply Now</button></a><br>
                     <a href="{% url 'remove_saved_job' job.id username %}"><button type="button">Remove</button></a>
                 </td>
             </tr>

@@ -1,0 +1,77 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Application History - Job Tracer</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <!-- Top Navigation Bar -->
+    <table width="100%">
+        <tr>
+            <td>
+                <h2>Application History</h2>
+                <p>Candidate: {{ username }}</p>
+            </td>
+            <td align="right">
+                <a href="{% url 'jobseeker_home' username %}"><button type="button">JOB LISTINGS</button></a>
+                <a href="{% url 'saved_jobs' username %}"><button type="button">SAVED JOBS</button></a>
+                <a href="{% url 'signout' %}"><button type="button">LOG OUT</button></a>
+            </td>
+        </tr>
+    </table>
+
+    <br>
+
+    <!-- Submitted Job Applications Section -->
+    <h3>Your Submitted Job Applications ({{ applications|length }})</h3>
+
+    <table width="100%">
+        <thead>
+            <tr>
+                <th>Job Title &amp; Company</th>
+                <th>Role &amp; Location</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>
+                    <b>{{ app.job.job_title }}</b><br>
+                    {{ app.job.company_name }}
+                </td>
+                <td>
+                    <b>{{ app.job.job_role }}</b><br>
+                    {{ app.job.job_location }}
+                </td>
+                <td>
+                    {{ app.applied_at|date:"M d, Y, h:i A" }}
+                </td>
+                <td align="center">
+                    Submitted
+                </td>
+                <td align="center">
+                    <a href="{% url 'view_details' app.job.id %}?username={{ username }}"><button type="button">View Job</button></a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" align="center">You have not applied to any jobs yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <br>
+    <a href="{% url 'jobseeker_home' username %}"><button type="button">Back to Job Listings</button></a>
+
+</body>
+
+</html>

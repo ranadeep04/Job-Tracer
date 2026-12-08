@@ -19,8 +19,8 @@
             </td>
             <td align="right">
                 <a href="{% url 'jobseeker_home' username %}"><button type="button">BACK TO JOBS</button></a>
-                <a href="#"><button type="button">SAVED JOBS</button></a>
-                <a href="#"><button type="button">MY APPLICATIONS</button></a>
+                <a href="{% url 'saved_jobs' username %}"><button type="button">SAVED JOBS</button></a>
+                <a href="{% url 'application_history' username %}"><button type="button">MY APPLICATIONS</button></a>
                 <a href="{% url 'signout' %}"><button type="button">LOG OUT</button></a>
             </td>
         </tr>
@@ -109,7 +109,7 @@
         <!-- Job Seeker Action Buttons -->
         <tr>
             <td colspan="2" align="center">
-                <a href="#"><button type="button">Apply Now</button></a>
+                <a href="{% url 'apply_job' job.id username %}"><button type="button">Apply Now</button></a>
                 {% if is_saved %}
                 <a href="{% url 'saved_jobs' username %}"><button type="button">Saved &#10003;</button></a>
                 {% else %}
