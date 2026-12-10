@@ -13,6 +13,7 @@ urlpatterns = [
     path('signout', views.signout,name="signout"),
     path('add_job', views.add_job, name="add_job"),
     path('admin_home', views.admin_home, name="admin_home"),
+    path('applications', views.admin_applications, name="applications"),
     path('show_jobs', views.show_jobs, name="show_jobs"),
     path('open_update_job/<int:job_id>', views.open_update_job, name="open_update_job"),
     path('update_job/<int:job_id>', views.update_job, name="update_job"),

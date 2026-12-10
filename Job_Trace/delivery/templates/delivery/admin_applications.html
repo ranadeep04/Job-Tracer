@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Candidate Applications</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+
+<body>
+
+    <h2>Candidate Applications</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Candidate Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Applied Date and Time</th>
+        </tr>
+
+        {% for app in applications %}
+        <tr>
+            <td>{{ app.customer.Name }}</td>
+            <td>{{ app.customer.Email }}</td>
+            <td>{{ app.customer.Phone }}</td>
+            <td>{{ app.job.job_title }}</td>
+            <td>{{ app.job.company_name }}</td>
+            <td>{{ app.applied_at|date:"M d, Y, h:i A" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No candidate applications found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="{% url 'admin_home' %}">Back to Admin Home</a>
+
+</body>
+
+</html>

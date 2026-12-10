@@ -1,4 +1,5 @@
 from django.http import HttpResponse
+from django.conf import settings
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Customer, Job, JobNotification, SavedJob, AppliedJob
 
@@ -10,62 +11,112 @@ def open_signup(request):
 
 
 def signup(request):
-    if request.method=='POST':
-        username=request.POST.get('name')
-        password=request.POST.get('password')
-        email=request.POST.get('email')
-        phone=request.POST.get('phone')
-        address=request.POST.get('address')
+    if request.method == 'POST':
+        username = request.POST.get('name')
+        password = request.POST.get('password')
+        email = request.POST.get('email')
+        phone = request.POST.get('phone')
+        address = request.POST.get('address')
+
+        role = request.POST.get('role', 'user')
+        admin_code = request.POST.get('admin_code', '')
+
+        if role not in ['user', 'admin']:
+            return HttpResponse("Invalid role")
+
+        if role == 'admin':
+            if admin_code != settings.ADMIN_REGISTRATION_CODE:
+                return HttpResponse("Invalid Admin Registration Code")
+
         try:
             Customer.objects.get(Name=username)
             return HttpResponse("Duplicate username")
-        except:
+        except Customer.DoesNotExist:
             Customer.objects.create(
                 Name=username,
                 Password=password,
                 Email=email,
                 Phone=phone,
                 Address=address,
+                Role=role
+            )
 
-        )
+            return HttpResponse("Registration successful. Please sign in.")
+
     return render(request, 'delivery/signin.html')
 
     
 def open_signin(request):
     return render(request, 'delivery/signin.html')   
 
+
 def signin(request):
-    if request.method=="POST":
-        username=request.POST.get('name')
-        password=request.POST.get('password')
+    if request.method == "POST":
+        username = request.POST.get('name')
+        password = request.POST.get('password')
+
         try:
-            user=Customer.objects.get(Name=username, Password=password)
-            if username.lower() == 'admin':
-                return render(request, 'delivery/admin_home.html')
+            user = Customer.objects.get(Name=username, Password=password)
+
+            request.session['username'] = user.Name
+            request.session['role'] = user.Role
+
+            if user.Role == 'admin':
+                return redirect('admin_home')
+
             else:
-                request.session['username'] = user.Name
-                jobs = Job.objects.all()
+                jobs = JobNotification.objects.all()
                 saved_job_ids = list(user.saved_jobs.values_list('job_id', flat=True))
+                applied_job_ids = list(user.applied_jobs.values_list('job_id', flat=True))
+
                 return render(request, 'delivery/jobseeker_home.html', {
                     'jobs': jobs,
                     'username': user.Name,
-                    'saved_job_ids': saved_job_ids
+                    'saved_job_ids': saved_job_ids,
+                    'applied_job_ids': applied_job_ids
                 })
+
         except Customer.DoesNotExist:
             return HttpResponse("Please signup before signin")
+
     return render(request, 'delivery/signin.html')
+
 
 def signout(request):
     request.session.flush()
     return redirect('open_signin')
 
 def admin_home(request):
-    return render(request, 'delivery/admin_home.html') 
+    if request.session.get('role') != 'admin':
+        return redirect('open_signin')
+    total_jobs = JobNotification.objects.count()
+    total_applications = AppliedJob.objects.count()
+
+    active_jobs = JobNotification.objects.filter(job_status='Active').count()
+
+    return render(request, 'delivery/admin_home.html', {
+        'total_jobs': total_jobs,
+        'active_jobs': active_jobs,
+        'total_applications': total_applications
+    })
+
+def admin_applications(request):
+    if request.session.get('role') != 'admin':
+        return redirect('open_signin')
+    applications = AppliedJob.objects.select_related('customer', 'job').all().order_by('-applied_at')
+
+    return render(request, 'delivery/admin_applications.html', {
+        'applications': applications
+    })
 
 def open_add_job(request):
+    if request.session.get('role') != 'admin':
+        return redirect('open_signin')
     return redirect('add_job')
 
 def add_job(request):
+    if request.session.get('role') != 'admin':
+        return redirect('open_signin')
     if request.method == 'POST':
     
         job_title = request.POST.get('job_title')
@@ -109,12 +160,16 @@ def add_job(request):
 
 
 def show_jobs(request):
+    if request.session.get('role') != 'admin':
+        return redirect('open_signin')
     jobs = Job.objects.all()
     return render(request, 'delivery/show_jobs.html', {'jobs': jobs})
 
 
 
 def open_update_job(request, job_id):
+    if request.session.get('role') != 'admin':
+        return redirect('open_signin')
     try:
         job = Job.objects.get(id=job_id)
         return render(request, 'delivery/update_job.html', {'job': job})
@@ -122,6 +177,8 @@ def open_update_job(request, job_id):
         return HttpResponse("Job not found.")
 
 def update_job(request, job_id):
+    if request.session.get('role') != 'admin':
+        return redirect('open_signin')
     try:
         job = Job.objects.get(id=job_id)
         if request.method == 'POST':
@@ -146,6 +203,8 @@ def update_job(request, job_id):
         return HttpResponse("Job not found.")
 
 def delete_job(request, job_id):
+    if request.session.get('role') != 'admin':
+        return redirect('open_signin')
     try:
         job = Job.objects.get(id=job_id)
         job.delete()
@@ -153,16 +212,23 @@ def delete_job(request, job_id):
     except Job.DoesNotExist:
         return HttpResponse("Job not found.")
 
+
 def jobseeker_home(request, username):
     request.session['username'] = username
     jobs = JobNotification.objects.all()
     customer = Customer.objects.filter(Name=username).first()
+
     saved_job_ids = list(customer.saved_jobs.values_list('job_id', flat=True)) if customer else []
+
+    applied_job_ids = list(customer.applied_jobs.values_list('job_id', flat=True)) if customer else []
+
     return render(request, 'delivery/jobseeker_home.html', {
         'jobs': jobs,
         'username': username,
-        'saved_job_ids': saved_job_ids
+        'saved_job_ids': saved_job_ids,
+        'applied_job_ids': applied_job_ids
     })
+
 
 def view_details(request, job_id):
     job = get_object_or_404(JobNotification, id=job_id)
@@ -211,16 +277,19 @@ def apply_job(request, job_id, username):
     customer = get_object_or_404(Customer, Name=username)
     job = get_object_or_404(JobNotification, id=job_id)
 
-    # Check if the job has already been applied for by the customer
     if AppliedJob.objects.filter(customer=customer, job=job).exists():
         return HttpResponse("You have already applied for this job.")
 
-    # Create a new SavedJob entry to represent the application
     AppliedJob.objects.create(customer=customer, job=job)
 
-    return redirect('jobseeker_home', username=username)
+    return redirect('application_history', username=username)
+
+
 def application_history(request, username):
     customer = get_object_or_404(Customer, Name=username)
-    applications = customer.saved_jobs.all()
-    return render(request, 'delivery/applications.html',
-                  {'applications': applications, 'username': username})
+    applications = customer.applied_jobs.all()
+
+    return render(request, 'delivery/applications.html', {
+        'applications': applications,
+        'username': username
+    })

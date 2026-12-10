@@ -7,6 +7,16 @@ class Customer(models.Model):
     Email=models.CharField(max_length=50)
     Phone=models.CharField(max_length=10)
     Address=models.CharField(max_length=50)
+    Role = models.CharField(
+    max_length=20,
+    choices=[
+        ('user', 'User'),
+        ('admin', 'Admin')
+    ],
+    default='user'
+)
+
+
     
 
 

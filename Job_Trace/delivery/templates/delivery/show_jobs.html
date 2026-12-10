@@ -69,7 +69,7 @@
                     <a href="{% url 'open_update_job' job.id %}">Update Job</a><br>
                     <a href="{% url 'delete_job' job.id %}">Delete Job</a><br>
                     {% if job.apply_link %}
-                    <a href="{% url 'view_job' job.id %}">View / Manage</a>
+                    <a href="{% url 'open_update_job' job.id %}">View / Manage</a>
                     {% else %}
                     <a href="#">View / Manage</a>
                     {% endif %}

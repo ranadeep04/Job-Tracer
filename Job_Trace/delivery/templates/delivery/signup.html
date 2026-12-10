@@ -20,40 +20,81 @@
             {% csrf_token %}
 
             <table border="1" cellpadding="10" cellspacing="0">
+
                 <tr>
                     <td>Name:</td>
                     <td><input type="text" name="name" size="25" required></td>
                 </tr>
+
                 <tr>
                     <td>Password:</td>
                     <td><input type="password" name="password" size="25" required></td>
                 </tr>
+
                 <tr>
                     <td>Email:</td>
                     <td><input type="email" name="email" size="25" required></td>
                 </tr>
+
                 <tr>
                     <td>Phone:</td>
                     <td><input type="tel" name="phone" size="25" required></td>
                 </tr>
+
                 <tr>
                     <td>Address:</td>
                     <td><input type="text" name="address" size="25" required></td>
                 </tr>
+
+                <tr>
+                    <td>Register As:</td>
+                    <td>
+                        <select name="role" id="role" required onchange="showAdminCode()">
+                            <option value="user">User</option>
+                            <option value="admin">Admin</option>
+                        </select>
+                    </td>
+                </tr>
+
+                <tr id="admin_code_row" style="display:none;">
+                    <td>Admin Code:</td>
+                    <td>
+                        <input type="password" name="admin_code" id="admin_code">
+                    </td>
+                </tr>
+
                 <tr>
                     <td colspan="2" align="center">
                         <input type="submit" value="Sign Up">
                         <input type="reset" value="Cancel">
                     </td>
                 </tr>
+
             </table>
 
         </form>
 
         <br>
-        <p>Already have an account? <a href="open_signin">Sign In</a></p>
+        <p>Already have an account? <a href="{% url 'open_signin' %}">Sign In</a></p>
         <p><a href="/">Back to Home</a></p>
     </center>
+
+    <script>
+        function showAdminCode() {
+            var role = document.getElementById("role").value;
+            var adminRow = document.getElementById("admin_code_row");
+            var adminCode = document.getElementById("admin_code");
+
+            if (role === "admin") {
+                adminRow.style.display = "table-row";
+                adminCode.required = true;
+            } else {
+                adminRow.style.display = "none";
+                adminCode.required = false;
+                adminCode.value = "";
+            }
+        }
+    </script>
 
 </body>
 

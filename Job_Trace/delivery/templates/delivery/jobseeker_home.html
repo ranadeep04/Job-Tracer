@@ -124,11 +124,22 @@
                     <a href="{% url 'view_details' job.id %}?username={{ username }}"><button type="button">View
                             Details</button></a><br>
                     {% if job.id in saved_job_ids %}
-                    <a href="{% url 'saved_jobs' username %}"><button type="button">Saved</button></a><br>
+                    <a href="{% url 'saved_jobs' username %}">
+                        <button type="button">Saved</button>
+                    </a><br>
                     {% else %}
-                    <a href="{% url 'save_job' job.id username %}"><button type="button">Save Job</button></a><br>
+                    <a href="{% url 'save_job' job.id username %}">
+                        <button type="button">Save Job</button>
+                    </a><br>
                     {% endif %}
-                    <a href="{% url 'apply_job' job.id username %}"><button type="button">Apply Now</button></a>
+
+                    {% if job.id in applied_job_ids %}
+                    <button type="button" disabled>Applied</button>
+                    {% else %}
+                    <a href="{% url 'apply_job' job.id username %}">
+                        <button type="button">Apply Now</button>
+                    </a>
+                    {% endif %}
 
                 </td>
             </tr>
